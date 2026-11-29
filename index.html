@@ -1,42 +1,54 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="author" content="Steve">
+    <link rel="stylesheet" href="style.css">
     <title>Welcome to Steve-Blog</title>
 </head>
+
 <body>
-    <h1>Welcome to Steve-Blog</h1>
-<hr>
+    <header>
+        <h1>Welcome to Steve-Blog</h1>
+        <hr>
 
-<a href="https://www.youtube.com/watch?v=dQw4w9WgXcQ" target=_blank title="Click to watch a video">
-    <button style="background-color: #4CAF50; color: white; padding: 10px 20px; cursor: pointer;">
-        I'm feeling lucky.
-    </button>
-</a>
+        <nav class="nav-links">
+            <a class="navButton" href="https://www.youtube.com/watch?v=dQw4w9WgXcQ" target="_blank"
+                title="Click to watch a video">
+                I'm feeling lucky.
+            </a>
 
-<br>
+            <a class="navButton" href="about.html" target="_blank" title="about page">
+                About Steve
+            </a>
 
-<a href = "about.html" target = _self title = "about page">
-    <button style="background-color: #4CAF50; color: white; padding: 10px 20px; cursor: pointer;">
-        About Steve
-    </button>
-</a>
+            <a class="navButton" href="draftPage.html" target="_self" title="Click to go to draft page">
+                Draft Page
+            </a>
+        </nav>
+    </header>
 
-<a href="draftPage.html" target=_self title="Click to go to draft page">
-    <h2>Draft Page</h2>
-</a>
+    <main>
+        <section class="blog-section">
+            <h2><a href="algorithm/index.html" target = "_blank">Algorithm</a></h2>
+            <p>
+                Lorem ipsum dolor sit, amet consectetur adipisicing elit. Ea nobis, facilis aperiam numquam impedit
+                natus quis soluta. Ducimus saepe vero odit repellendus? Magnam, obcaecati assumenda. Soluta explicabo
+                quasi fugiat ullam!
+            </p>
+        </section>
 
-<h2>Algorithm</h2>
-
-<p> Lorem ipsum dolor sit, amet consectetur adipisicing elit. Ea nobis, facilis aperiam numquam impedit natus quis soluta. Ducimus saepe vero odit repellendus? Magnam, obcaecati assumenda. Soluta explicabo quasi fugiat ullam!
-
-</p>
-
-<h2>Exam Preparation</h2>
-<p> Lorem ipsum dolor sit, amet consectetur adipisicing elit. Ea nobis, facilis aperiam numquam impedit natus quis soluta. Ducimus saepe vero odit repellendus? Magnam, obcaecati assumenda. Soluta explicabo quasi fugiat ullam!
-
-</p>
+        <section class="blog-section">
+            <h2>Exam Preparation</h2>
+            <p>
+                Lorem ipsum dolor sit, amet consectetur adipisicing elit. Ea nobis, facilis aperiam numquam impedit
+                natus quis soluta. Ducimus saepe vero odit repellendus? Magnam, obcaecati assumenda. Soluta explicabo
+                quasi fugiat ullam!
+            </p>
+        </section>
+    </main>
 </body>
+
 </html>
