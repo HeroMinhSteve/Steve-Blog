@@ -90,13 +90,12 @@
                     sang các phần tử/truy vấn ở nửa phải $[mid + 1, r]$ (thường bằng cách sắp xếp hai nửa theo một chiều
                     và dùng cấu trúc dữ liệu như Fenwick Tree / BIT để xử lý chiều còn lại).</li>
             </ol>
-            $$T(n) = 2T\left(\frac{n}{2}\right) + O(n \log n) \implies O(n \log^2 n)$$
         </section>
 
         <section class="blog-section">
             <h2>Các dạng cơ bản (Basic Paradigm)</h2>
 
-            <details class="cdq-dropdown">
+            <details class="dropdown">
                 <summary>1. CDQ Partial Order — Dynamic Inversion (Luogu P3157)</summary>
                 <p>
                     <strong>Đề bài:</strong> <a href="https://www.luogu.com.cn/problem/P3157" target="_blank"
@@ -109,11 +108,12 @@
                 </p>
             </details>
 
-            <details class="cdq-dropdown">
-                <summary>2. CDQ Mokia (QOJ 16588)</summary>
+            <details class="dropdown">
+                <summary>2. CDQ Mokia (QOJ 16588) &amp; Manhattan Distance (Luogu P4169)</summary>
                 <p>
                     <strong>Đề bài:</strong> <a href="https://qoj.ac/contest/2910/problem/16588" target="_blank"
-                        rel="noopener">QOJ 16588 - Mokia</a>
+                        rel="noopener">QOJ 16588 - Mokia</a> |
+                    <a href="#cdq-mokia">Xem chi tiết đề bài &amp; lời giải ↓</a>
                 </p>
                 <p>
                     <strong>Tóm tắt yêu cầu:</strong> Cho một lưới 2D kích thước $W \times W$ ban đầu bằng $0$ và danh
@@ -124,16 +124,11 @@
                     <li>Truy vấn hình chữ nhật: tính tổng các ô trong hình chữ nhật $[x_1, x_2] \times [y_1, y_2]$.</li>
                 </ul>
                 <p>
-                    <strong>Hướng tiếp cận CDQ:</strong>
+                    <strong>Mở rộng (Manhattan Distance):</strong> Dạng bài tính khoảng cách Manhattan gần nhất trên mặt
+                    phẳng động — ví dụ <a href="https://www.luogu.com.cn/problem/P4169" target="_blank"
+                        rel="noopener">Violet (Luogu P4169)</a> — cũng dùng chung mô hình CDQ theo $(t, x, y)$ kết hợp
+                    BIT để tìm $\max(x_i + y_i)$ theo từng góc phần tư.
                 </p>
-                <ul>
-                    <li>Dùng nguyên lý bù trừ (2D prefix sum) để tách mỗi truy vấn hình chữ nhật thành 4 truy vấn tiền
-                        tố dạng $(x, y)$ với dấu $+1$ hoặc $-1$.</li>
-                    <li>Giữ nguyên thứ tự thời gian $t$ của các thao tác. Trong CDQ trên đoạn $[l, r]$, chỉ xét các thao
-                        tác cập nhật ở nửa trái $[l, mid]$ và các truy vấn tiền tố ở nửa phải $[mid + 1, r]$.</li>
-                    <li>Sắp xếp cả hai nửa theo tọa độ $x$ tăng dần, dùng hai con trỏ kết hợp với BIT trên tọa độ $y$ để
-                        cộng giá trị cập nhật và trả lời truy vấn trong $O((n + q) \log^2 n)$.</li>
-                </ul>
             </details>
         </section>
 
@@ -149,7 +144,7 @@
 
             <h3>Lời giải (Solution)</h3>
 
-            <details class="cdq-dropdown">
+            <details class="dropdown">
                 <summary>Tóm tắt nhanh (Fast Spoiler)</summary>
                 <ul>
                     <li>Gán cho mỗi phần tử một bộ 3 chiều $(t_i, pos_i, val_i)$, trong đó $t_i$ là thời điểm bị xóa
@@ -163,14 +158,176 @@
                 </ul>
             </details>
 
-            <details class="cdq-dropdown">
+            <details class="dropdown">
                 <summary>Lời giải chi tiết (Detailed Solution)</summary>
                 <p>
-                    <a href="Dynamic_Inverse_Pairs_Solution.pdf" target="_blank" rel="noopener">Mở file lời giải (Dynamic_Inverse_Pairs_Solution.pdf)</a>
+                    <a href="Dynamic_Inverse_Pairs_Solution.pdf" target="_blank" rel="noopener">Mở file lời giải
+                        (Dynamic_Inverse_Pairs_Solution.pdf)</a>
                 </p>
                 <iframe src="Dynamic_Inverse_Pairs_Solution.pdf" width="100%" height="500px"
                     style="border: 1px solid var(--border); border-radius: 6px;"></iframe>
             </details>
+        </section>
+
+        <section id="cdq-mokia" class="blog-section">
+            <h2>2. CDQ Mokia (QOJ 16588)</h2>
+            <p>
+                <strong>Đề bài:</strong> <a href="https://qoj.ac/contest/2910/problem/16588" target="_blank"
+                    rel="noopener">QOJ 16588 - Mokia</a>
+            </p>
+
+            <h3>Lời giải (Solution)</h3>
+
+            <details class="dropdown">
+                <summary>Tóm tắt nhanh (Fast Spoiler)</summary>
+                <ul>
+                    <li>Dùng nguyên lý bù trừ (2D prefix sum) để tách mỗi truy vấn hình chữ nhật thành 4 truy vấn tiền
+                        tố dạng $(x, y)$ với dấu $+1$ hoặc $-1$.</li>
+                    <li>Giữ nguyên thứ tự thời gian $t$ của các thao tác. Trong CDQ trên đoạn $[l, r]$, chỉ xét các thao
+                        tác cập nhật ở nửa trái $[l, mid]$ và các truy vấn tiền tố ở nửa phải $[mid + 1, r]$.</li>
+                    <li>Sắp xếp cả hai nửa theo tọa độ $x$ tăng dần, dùng hai con trỏ kết hợp với BIT trên tọa độ $y$ để
+                        cộng giá trị cập nhật và trả lời truy vấn trong $O((n + q) \log^2 n)$.</li>
+                </ul>
+            </details>
+
+            <h3>Lời giải chi tiết (Mokia.cpp)</h3>
+
+            <h4>Quy ước</h4>
+            <ul>
+                <li>$X, Y, Z$ của CDQ lần lượt là $X, Y, Z$.</li>
+                <li>$X, Y, Z$ của truy vấn cập nhật là $X_u, Y_u, Z_u$.</li>
+                <li>$X, Y, Z$ của truy vấn tính là $X_q, Y_q, Z_q$.</li>
+            </ul>
+
+            <p>Struct cần thiết cho bài toán (có thể áp dụng cho rất nhiều loại Mokia):</p>
+            <pre><code class="language-cpp">struct Operation {
+    int time, type;
+    int x, y;
+    int delta;
+    int ansID, sign;
+    Operation(): time(0), type(0), x(0), y(0), delta(0), ansID(0), sign(0) {}
+    Operation(int ti, int ty, int x, int y, int d): time(ti), type(ty), x(x), y(y), delta(d) {
+        ansID = sign = 0;
+    }
+    Operation(int ti, int ty, int x, int y, int ID, int s): time(ti), type(ty), x(x), y(y), ansID(ID), sign(s) {
+        delta = 0;
+    }
+    bool operator &lt; (const Operation &amp;other) const {
+        return time &lt; other.time;
+    }
+};</code></pre>
+
+            <h4>Workflow</h4>
+            <ol>
+                <li>Ta có thể giải bài toán này như một bài offline query bằng thuật toán CDQ.</li>
+                <li>
+                    Từ các subtask nhỏ, ta có thể nghĩ tới prefix-sum 2D rồi đến 2D BIT để xử lí online. Lúc
+                    này, ta có thể thấy được có thể đưa bài toán này về dạng CDQ Partial Order với:
+                    $$X = curTime$$
+                    $$Y = \begin{cases} X_q &amp; \text{nếu là truy vấn (query)} \\ X_u &amp; \text{nếu là cập nhật
+                    (update)} \end{cases}$$
+                    $$Z = \begin{cases} Y_q &amp; \text{nếu là truy vấn (query)} \\ Y_u &amp; \text{nếu là cập nhật
+                    (update)} \end{cases}$$
+                </li>
+                <li>Lúc này, ta đã đưa được về CDQ và dùng thuật toán Sweepline để xử lí bài toán con cho CDQ.</li>
+                <li>Vì bài toán có truy vấn, nên ta phải xử lí theo trình tự thời gian (nên $X = curTime$), nói cách
+                    khác, ta sẽ <strong>CHIA ĐỂ TRỊ</strong> trên trục $X$.</li>
+                <li>Khi đó, việc xử lí $X_q, Y_q$ hay $X_u, Y_u$ trở nên đơn giản với sự giúp đỡ của <strong>Sweepline
+                        và cây BIT</strong>.</li>
+            </ol>
+
+
+
+            <div class="quiz-box">
+                <p><strong>Quiz:</strong> Bạn có hiểu ý nghĩa của các biến trong <code>struct Operation</code>
+                    không?</p>
+                <details class="dropdown">
+                    <summary>Xem đáp án (Reveal Answer)</summary>
+                    <ul>
+                        <li><code>time</code>: Thời điểm xuất hiện của thao tác (trục $X$ dùng để chia để trị).</li>
+                        <li><code>type</code>: Loại thao tác (<code>1</code> = cập nhật điểm, <code>2</code> = truy
+                            vấn tiền tố).</li>
+                        <li><code>x, y</code>: Tọa độ trên lưới 2D (tương ứng với trục $Y$ và $Z$).</li>
+                        <li><code>delta</code>: Giá trị cộng thêm vào ô $(x, y)$ (chỉ dùng khi
+                            <code>type == 1</code>).
+                        </li>
+                        <li><code>ansID</code>: Chỉ số của truy vấn hình chữ nhật gốc cần cộng kết quả vào.</li>
+                        <li><code>sign</code>: Dấu $+1$ hoặc $-1$ theo nguyên lý bù trừ 2D (chỉ dùng khi
+                            <code>type == 2</code>).
+                        </li>
+                    </ul>
+                </details>
+            </div>
+
+            <h4>Cần gì để gọi CDQ?</h4>
+            <pre><code class="language-cpp">void sol(){
+    res.assign(numAnsQuery + 1, 0);
+    bit = FenwickTree&lt;long long&gt;(W);
+    vector&lt;Operation&gt; tmp(op.size());
+    CDQ(0, (int)op.size() - 1, op, tmp);
+    for (int i = 1; i &lt;= numAnsQuery; i++) cout&lt;&lt;res[i]&lt;&lt;el;
+}</code></pre>
+
+            <p>
+                Về cơ bản thì 1 vector để lưu đáp án, 1 cái BIT (set size dư ra tí để đỡ segment fault, dùng 0-indexed
+                BIT cũng được), 1 <code>vector&lt;Operation&gt; tmp</code> để làm trung gian khi merge sort. Thế là
+                oke=))
+            </p>
+
+            <h4>Làm gì trong CDQ?</h4>
+            <pre><code class="language-cpp">void CDQ(int L, int R, vector&lt;Operation&gt; &amp;op, vector&lt;Operation&gt; &amp;tmp){
+    // * Basic Recursion
+    if (L == R) return;
+    int mid = (L + R) &gt;&gt; 1;
+    CDQ(L, mid, op, tmp);
+    CDQ(mid + 1, R, op, tmp);
+
+    /* 
+     * Bắt đầu quá trình Merge Sort (MS)
+     ! historia: vector lưu lại các cặp {pos, val} của BIT 
+     bị thay đổi trong quá trình MS để roll-back 
+     trước khi return và xử lí ở các nhánh của cây đệ quy.
+    */
+    vector&lt;pair&lt;int, long long&gt;&gt; historia;
+    int ptrL = L, ptrR = mid + 1;
+    int ptrK = L;
+
+    /*
+     ! LƯU Ý: ta sẽ tùy theo yêu cầu của bài toán để áp dụng thứ tự của MS
+     * Trong bài này, ta phải hoàn thành tất cả các truy vấn thay đổi
+     đã xảy ra rồi mới có thể có được đáp án chính xác
+     * Nguyên lí của Mokia: sử dụng bên TRÁI (đã được tính và sắp xếp lại theo
+     thứ tự thời gian (MS gánh)) để bên PHẢI tính đáp án.
+    */
+
+    while (ptrL &lt;= mid and ptrR &lt;= R){
+        if (op[ptrL].x &lt;= op[ptrR].x){
+            if (op[ptrL].type == 1){
+                bit.update(op[ptrL].y, op[ptrL].delta);
+                historia.emplace_back(op[ptrL].y, op[ptrL].delta);
+            }
+            tmp[ptrK++] = op[ptrL++];
+        } else{
+            if (op[ptrR].type == 2)
+                res[op[ptrR].ansID] += bit.getVal(op[ptrR].y) * op[ptrR].sign;
+            tmp[ptrK++] = op[ptrR++];
+        }
+    }
+    // * Tối lưu lỏ, vì phía R đã hết nên ko update để giảm overhead cost.
+    while (ptrL &lt;= mid) tmp[ptrK++] = op[ptrL++];
+    while (ptrR &lt;= R){
+        if (op[ptrR].type == 2)
+            res[op[ptrR].ansID] += bit.getVal(op[ptrR].y) * op[ptrR].sign;
+        tmp[ptrK++] = op[ptrR++];
+    }
+
+    // * Copy nhánh [L, R] đã sắp xếp về lại op[] trước khi return
+    for (int i = L; i &lt;= R; i++) op[i] = tmp[i];
+    // * thắc mắc là gay
+    for (const auto &amp;[pos, val] : historia) bit.update(pos, -val);
+}
+            </code></pre>
+
         </section>
 
         <section class="blog-section">
