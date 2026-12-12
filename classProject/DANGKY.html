@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang = "vi">
+<head>
+    <meta charset = "UTF-8">
+    <meta name = "viewport" content = "width=device-width, initial-scale=1.0">
+    <title> Đăng Kí Ngoại Khóa </title>
+    <link rel = "stylesheet" href = "../style.css">
+</head>
+<body class = "register-page">
+
+    <nav class = "nav-links" style = "max-width: 650px; margin: 0 auto 16px;">
+        <a class = "navButton" href = "../index.html">Back Home</a>
+        <a class = "navButton" href = "index.html">Back to Class Projects</a>
+    </nav>
+
+    <div class = "container">
+        <header>
+            <h1>NGÀY HỘI HỌC SINH QUỐC HỌC</h1>
+            <p>Đăng ký tham gia hoạt động ngoại khóa</p>
+        </header>
+
+        <form>
+            <fieldset>
+                <legend>1. Thông tin cá nhân</legend>
+
+                <label class = "field-label" for = "full-name">Họ và tên</label>
+                <input type = "text" id = "full-name" name = "full-name"
+                    placeholder = "VD: Nguyễn Thị Hà Vi" required>
+
+                <label class = "field-label" for = "student-id">Mã học sinh</label>
+                <input type = "text" id = "student-id" name = "student-id"
+                    placeholder = "VD: 29HN" required>
+
+                <label class = "field-label" for = "birthday">Ngày sinh</label>
+                <input type = "date" id = "birthday" name = "birthday">
+
+                <span class = "field-label">Giới tính</span>
+                <div class = "inline-options">
+                    <label for = "male">
+                        <input type = "radio" id = "male" name = "gender" value = "male"> Nam
+                    </label>
+                    <label for = "female">
+                        <input type = "radio" id = "female" name = "gender" value = "female"> Nữ
+                    </label>
+                </div>
+
+            </fieldset>
+
+            <fieldset>
+                <legend>2. Thông tin đăng ký hoạt động</legend>
+
+                <label class = "field-label" for = "class-name">Lớp đang học</label>
+                <input type = "text" id = "class-name" name = "class-name"
+                    placeholder = "Ví dụ: 12A1" required>
+
+                <label class = "field-label" for = "grade">Khối lớp</label>
+                <select id = "grade" name = "grade" required>
+                    <option value = "">-- Chọn khối lớp --</option>
+                    <option value = "10">Khối 10</option>
+                    <option value = "11">Khối 11</option>
+                    <option value = "12">Khối 12</option>
+                </select>
+
+                <span class = "field-label">Hoạt động muốn tham gia</span>
+                <div class = "inline-options">
+                    <label for = "act-art">
+                        <input type = "checkbox" id = "act-art" name = "activities" value = "van-nghe"> Văn nghệ
+                    </label>
+                    <label for = "act-sport">
+                        <input type = "checkbox" id = "act-sport" name = "activities" value = "the-thao"> Thể thao
+                    </label>
+                    <label for = "act-quiz">
+                        <input type = "checkbox" id = "act-quiz" name = "activities" value = "tro-choi-tri-tue"> Trò chơi trí tuệ
+                    </label>
+                    <label for = "act-food">
+                        <input type = "checkbox" id = "act-food" name = "activities" value = "gian-hang-am-thuc"> Gian hàng ẩm thực
+                    </label>
+                </div>
+            </fieldset>
+
+            <fieldset>
+                <legend>3. Ý kiến của bạn</legend>
+
+                <label class = "field-label" for = "reason">Lý do muốn tham gia</label>
+                <textarea id = "reason" name = "reason" rows = "4"
+                    placeholder = "Hãy chia sẻ lý do bạn muốn tham gia..."></textarea>
+            </fieldset>
+
+            <div class = "actions">
+                <button type = "submit" class = "btn btn-submit">Gửi thông tin</button>
+                <button type = "reset" class = "btn btn-reset">Làm lại</button>
+            </div>
+        </form>
+
+        <footer>
+            Chúc các bạn có một ngày hội thật vui và ý nghĩa!
+        </footer>
+    </div>
+
+</body>
+</html>
